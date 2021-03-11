@@ -10,12 +10,21 @@
 # 10. Monitoring
 # 11. Scaling
 
-
+variable "access_key" {
+  description = "The access_key for aws"
+  type        = string
+  sensitive   = true
+}
+variable "[REDACTED-kv_secret]" {
+  description = "The [REDACTED-kv_secret] for aws"
+  type        = string
+  sensitive   = true
+}
 
  provider "aws" {
    region = "us-west-2"
-   access_key = ""
-   [REDACTED-kv_secret] = ""
+   access_key = var.access_key
+   [REDACTED-kv_secret]
  }
 
 # I realize I could use terragrunt here to DRY the creation of the VPC
